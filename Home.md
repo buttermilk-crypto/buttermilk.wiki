@@ -12,18 +12,57 @@ The specific objectives explored by the project in the version 1.0.0 release wer
   
 Specific to the Java(tm) programming language, work was done to extract Java-based cryptography from the JCE provider framework, which is a superstructure built on top of the PKIX and ASN.1 encodings. 
   
-I think version 1.0 was able to demonstrate it is feasible to do practical work in cryptography without PKIX, ASN.1, and in the Java(tm) context, without the JCE.  
+I think version 1.0 was able to demonstrate it is feasible to do practical work in cryptography without PKIX, ASN.1, and in the Java(tm) context, without the JCE. 
 
 ## Version 2
 
 Work on version 2.0 will be based on insights I learned while doing the [tweetPepper](https://github.com/buttermilk-crypto/tweetPepper) project. 
 
-TweetPepper gave me an opportunity to try out some alternative approaches in the key materials format. 
+TweetPepper created an opportunity to try out some alternative approaches in the key materials format. 
 
-In Buttermilk 1.0 Key Materials format, the layout looked like this:
+In Buttermilk 1.0 Key Materials format, the format layout looked like this:
 
+    {
+      "Version" : "Buttermilk Key Materials 1.0",
+      "RegHandle" : "Chinese Eyes",
+      "Email" : "",
+      "Contacts" : {
+        "53c8f804-28e5-4608-a113-1555f5f902e5" : {
+          "GivenName.0" : "David"
+       }
+    },
+    "Data" : {
+    "Local" : {
+      "4c6b616b-75ac-450b-8d67-1ca27a312158" : {
+        "Copyright" : "© 2014, David R. Smith. All Rights Reserved",
+        "License" : "http://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    }
+    },
+    "Keys" : {
+    "b7a90f74-1b8d-478e-b169-79ce5611864b-P" : {
+      "KeyAlgorithm" : "Curve25519",
+      "CreatedOn" : "2016-02-14T11:08:29.277+11:00",
+      "Encoding" : "Base64url",
+      "P" : "StY0Zs7CQNM7ZXOrZhFCeA5Mg3Dr-7vMkJMGARJOd3Q="
+    }
+    },
+    "Signatures" : {
+    "be365871-2c57-4e5c-af3f-31eb8da7e340" : {
+      "CreatedOn" : "2015-07-15T04:57:07+0000",
+      "SignedWith" : "b7a90f74-1b8d-478e-b169-79ce5611864b",
+      "SignedBy" : "Chinese Eyes",
+      "SignatureAlgorithm" : "ECKCDSA",
+      "DigestAlgorithm" : "SHA-256",
+      "v" : "6J2ZyGAPZycPAnJoZz2WV26f4xwHse4xeW9IuUlhngM=",
+      "r" : "hozrDftAWimLEp-e7CM_u-qVctCXW1QxX469SyzafLY=",
+      "DataRefs" : "be365871-2c57-4e5c-af3f-31eb8da7e340:SignedBy, .SignedWith, b7a90f74-1b8d-478e-b169-79ce5611864b:Handle, .CreatedOn, .KeyAlgorithm, .P, 53c8f804-28e5-4608-a113-1555f5f902e5:GivenName.0, 4c6b616b-75ac-450b-8d67-1ca27a312158:Copyright, .License"
+    }
+    }
+    }
  
 
  
+
 
 
